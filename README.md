@@ -60,3 +60,19 @@ echo "$GATEWAY_URL"
 echo "http://$GATEWAY_URL/productpage"
 ```
 - Kemudian, akses alamat tersebut via web browser. Pastikan halaman produk dari aplikasi Bookinfo tampil.
+
+## 7. Request Routing
+- buat destination rule untuk aplikasi bookinfo
+- berkas tersebut mendefiniskan aturan perutean 
+```bash
+kubectl apply -f destination-rule-all.yaml
+```
+- periksa
+```bash
+kubectl get destinationrules
+```
+- merutekan semua traffic ke v1
+- productpage diarahkan ke v1, reviews ke v1, ratings ke v1, dan details ke v1.
+```bash
+kubectl apply -f virtual-service-all-v1.yaml
+``` 
