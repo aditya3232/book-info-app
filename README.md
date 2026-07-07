@@ -76,3 +76,21 @@ kubectl get destinationrules
 ```bash
 kubectl apply -f virtual-service-all-v1.yaml
 ``` 
+
+## 8. Menerapkan Traffic Shifting
+- sebelumnya kita sudah merutekan semua traffic untuk review service ke versi v1
+- namun anda ingin mengatur traffic demi mengimplementasikan canary deployment
+- artinya anda ingin agar review:v2 hanya diperkenalkan ke sebagian kecil user untuk menguji fitur
+- jika berjalan mulus maka persentase traffic untuk review:v2 akan ditingkatkan bertahap, serta menghapus review:v1
+- maka dari itu kita menggunakan traffic shifting (mengalihkan lalu lintas jaringan) dari satu versi untuk suatu service ke versi lainnya
+```bash
+kubectl apply -f virtual-service-reviews-90-10.yaml
+```
+- kalau sudah oke kita bisa shifting semua ke review:v2
+```bash
+kubectl apply -f virtual-service-reviews-v2.yaml
+```
+- katakanlah anda mengembangkan review:v3
+```bash
+kubectl apply -f virtual-service-reviews-v3.yaml
+```
